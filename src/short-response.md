@@ -17,7 +17,7 @@ What are the core principles of encapsulation in object-oriented programming?
 
 ### Response 1
 
-Your response here...
+Encapsulation is the process of combining a program’s data and behavior within a single **object**. It allows both elements to coexist in a structured and organized way. This is implemented through **key–value pairs** for data and **methods** defined as functions for behavior. It also enforces separation of concerns by keeping data and functionality self-contained within the object.
 
 ---
 
@@ -39,7 +39,7 @@ First, define what a **closure** is in your own words and then explain how this 
 
 ### Response 2
 
-Your response here...
+A **closure** is when an inner function holds reference to a variable in its outer function. In this example the outer function `multiplyNumsBy` takes in two parameters, `nums` and `multiplier`. The inner function (the callback inside of `nums.map`) then refrences the `multiplier` parameter inside of `multiplyNumsBy`, using it to multiply each number and add it to the returned array.
 
 ---
 
@@ -76,4 +76,26 @@ Finally, update the code snippet above to fix it.
 
 ### Response 3
 
-Your response here...
+The `this` keyword refers to the context (object) that the method is a part of. In this example, `this` would refer to the animal object in which the `makeNoise` method is held. The reason `this.name` and `this.species` are returning `undefined` is because of the methods declaration. In javascript arrow functions inherit the value of `this` from their parent's scope. In this case with `makeNoise`, the parent scope is the global scope and since the global scope doesn't have a name or species property, `this.name` and `this.species` return `undefined` 
+
+How to fix this code: 
+```js
+const makeAnimal = (name, species, sound) => {
+    const animal = {
+        name: name,
+        species: species,
+        makeNoise() {
+            console.log(`${this.name} the ${this.species} says ${sound}`)
+        }
+    }
+    return animal;
+}
+
+const betty = makeAnimal('betty', 'cat', 'meow');
+betty.makeNoise(); // betty the cat says meow
+
+const bugs = makeAnimal('bugs', 'bunny', 'whatsup doc');
+bugs.makeNoise(); // bugs the bunny says whatsup doc
+
+```
+By using a function declaration instead of an arrow function. `this` can now access the animal object instead of the global scope.
